@@ -108,7 +108,7 @@ exports.updateCmsStatus = async (req, res, next) => {
     const id = req.params.id;
     if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
 
-        return response.failConflict(0, "Invalid user ID").send(res);
+        return response.failConflict(0, "Invalid cms ID").send(res);
     }
 
     try {
@@ -189,6 +189,7 @@ exports.getCmsList = async (req, res, next) => {
     }
 };
 
+// Update CMS by id
 exports.updateCms = async (req, res, next) => {
     try {
         const { id } = req.params;
@@ -202,7 +203,6 @@ exports.updateCms = async (req, res, next) => {
         if (!existingCms) {
             return response.notFound(0, "CMS not found!").send(res);
         }
-
 
         const { page_title, content, type, sub_title } = req.body;
         const updateObject = {};
@@ -295,6 +295,60 @@ exports.updateCms = async (req, res, next) => {
 
 
         return response.successResponse(1, "CMS updated successfully", result).send(res);
+    } catch (error) {
+        next(error);
+    }
+};
+
+// Delete CMS by id
+exports.deleteCms = async (req, res, next) => {
+    try {
+        const id = req.params.id;
+
+        if (!mongoose.Types.ObjectId.isValid(id)) {
+            return response.failConflict(0, "Invalid cms ID").send(res);
+        }
+        const existingCms = await CMSService.getCmsById(id);
+        if (!existingCms) {
+            return response.notFound(0, "CMS not found!").send(res);
+        }
+        const deletedCms = await CMSService.deleteCms(id);
+
+        return response.successResponse(1, "CMS deleted successfully", deletedCms).send(res);
+
+    }
+    catch (error) {
+        next(error);
+    }
+}
+
+// Get CMS details by code for users
+exports.cmsByCode = async (req, res, next) => {
+    try {
+        const { code } = req.params;
+
+        if (!code || code.trim() === "") {
+            return response.failConflict(0, "Invalid CMS code").send(res);
+        }
+
+        const cms = await CMSService.findOne({ code: code.trim(), status: 1 });
+
+        if (!cms) {
+            return response.notFound(0, "No data found", []).send(res);
+        }
+
+        let result = cms.toObject ? cms.toObject() : cms;
+
+        delete result.createdAt;
+        delete result.updatedAt;
+        delete result.__v;
+
+        if (result.banner_image) {
+            result.banner_image = `${process.env.SITE_URL}${process.env.CMS_BANNER}${result.banner_image}`;
+        }
+
+        response.successResponse(1, "CMS has been retrieved", result).send(res);
+
     } catch (error) {
         next(error);
     }

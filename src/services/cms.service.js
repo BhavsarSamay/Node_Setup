@@ -36,6 +36,10 @@ const listCms = async (matchObject, options) => {
     return await db.CMS_Model.aggregatePaginate(aggregate, options);
 };
 
+const deleteCms = async (id) => {
+    return await db.CMS_Model.findByIdAndDelete(id);
+}
+
 const findOne = async (findObj) => {
     return await db.CMS_Model.findOne(findObj);
 }
@@ -45,5 +49,6 @@ module.exports = {
     getCmsById,
     updateCmsById,
     listCms,
-    findOne
+    findOne,
+    deleteCms
 };

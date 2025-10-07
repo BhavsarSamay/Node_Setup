@@ -566,4 +566,14 @@ router.get(
  */
 router.get("/list", makeRequest, adminAuth, cacheMiddleware("cms", 500), CMSCtrl.getCmsList);
 
+router.delete(
+    "/delete/:id",
+    makeRequest,
+    adminAuth,
+    async (req, res, next) => {
+        await cacheMiddleware.clearCache(req.userData._id, "cms");
+        next();
+    },
+    CMSCtrl.deleteCms)
+
 module.exports = router;
