@@ -8,12 +8,9 @@ const sanitizeFileName = (filename) => {
 };
 
 const createMulterUpload = (folderPath, allowedMimeTypes = []) => {
-    console.log("Multer Folder Path Input:");
     const absoluteFolderPath = path.resolve(folderPath);
 
     try {
-
-        console.log("Multer Folder Path:", absoluteFolderPath);
         if (!fs.existsSync(absoluteFolderPath)) {
             fs.mkdirSync(absoluteFolderPath, { recursive: true });
         }
@@ -23,7 +20,6 @@ const createMulterUpload = (folderPath, allowedMimeTypes = []) => {
 
     const storage = multer.diskStorage({
         destination: function (req, file, cb) {
-            console.log("📂 MULTER DESTINATION PATH:", absoluteFolderPath);
             cb(null, absoluteFolderPath);
         },
         filename: function (req, file, cb) {
@@ -32,10 +28,6 @@ const createMulterUpload = (folderPath, allowedMimeTypes = []) => {
             cb(null, sanitizedFileName);
         },
     });
-    // console.log("Storage Object:", storage);
-    // console.log("storage destination", storage.getDestination); // ✅ Function
-    // console.log("storage file name", storage.getFilename);
-
 
     const fileFilter = (req, file, cb) => {
         if (!allowedMimeTypes.length) return cb(null, true); // allow all if not specified

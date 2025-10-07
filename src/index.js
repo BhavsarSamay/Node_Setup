@@ -10,6 +10,9 @@ const swaggerUi = require("swagger-ui-express");
 const basicAuth = require("express-basic-auth");
 const { swaggerSpec } = require("./swagger");
 const redisClient = require("./config/redis");
+const client = require("prom-client");
+
+client.collectDefaultMetrics();
 
 
 (async () => {
@@ -17,7 +20,6 @@ const redisClient = require("./config/redis");
   const value = await redisClient.get("test-key");
   console.log("Redis Value:", value); // Output: Hello Redis!
 })();
-// const { loggingMiddleware } = require("./middleware");
 
 const app = express();
 
@@ -54,6 +56,12 @@ app.get("/health", (req, res) => {
     runMode: process.env.RUN_MODE,
   });
 });
+
+app.get("/metrics", async (req, res) => {
+  res.set("Content-Type", client.register.contentType);
+  res.end(await client.register.metrics());
+});
+
 
 // define set limit options
 const limiter = rateLimit({

@@ -15,17 +15,6 @@ const updateCmsById = async (id, updateObj) => {
     return await db.CMS_Model.findByIdAndUpdate(id, updateObj, { new: true });
 };
 
-const updateCmsStatus = async (id, status) => {
-    return await db.CMS_Model.updateOne({ _id: id }, { $set: { status } });
-};
-
-const findCmsByTitle = async (title, excludeId = null) => {
-    const query = {
-        page_title: { $regex: new RegExp(`^${title}$`, "i") },
-    };
-    if (excludeId) query._id = { $ne: excludeId };
-    return await db.CMS_Model.findOne(query);
-};
 
 const listCms = async (matchObject, options) => {
     const aggregate = db.CMS_Model.aggregate([
@@ -55,8 +44,6 @@ module.exports = {
     createCms,
     getCmsById,
     updateCmsById,
-    updateCmsStatus,
-    findCmsByTitle,
     listCms,
     findOne
 };
