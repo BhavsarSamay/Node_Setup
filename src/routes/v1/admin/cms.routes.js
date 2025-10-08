@@ -566,6 +566,86 @@ router.get(
  */
 router.get("/list", makeRequest, adminAuth, cacheMiddleware("cms", 500), CMSCtrl.getCmsList);
 
+/**
+ * @swagger
+ * /api/v1/admin/cms/delete/{id}:
+ *   delete:
+ *     summary: Delete a CMS Entry
+ *     description: Permanently deletes a CMS entry by its unique ID.
+ *     tags:
+ *       - Admin CMS
+ *     security:
+ *       - adminAuth: []
+ *     parameters:
+ *       - name: id
+ *         in: path
+ *         required: true
+ *         description: The unique ID of the CMS entry to delete
+ *         schema:
+ *           type: string
+ *           example: "6656a8f3c25a74b5e4e2cf11"
+ *     responses:
+ *       200:
+ *         description: CMS entry deleted successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: "CMS deleted successfully"
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     _id:
+ *                       type: string
+ *                       example: "6656a8f3c25a74b5e4e2cf11"
+ *                     page_title:
+ *                       type: string
+ *                       example: "About Us"
+ *                     slug:
+ *                       type: string
+ *                       example: "about-us"
+ *                     status:
+ *                       type: integer
+ *                       enum: [1, 2]
+ *                       example: 1
+ *                     type:
+ *                       type: integer
+ *                       enum: [1, 2]
+ *                       example: 1
+ *       404:
+ *         description: CMS entry not found
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: "CMS not found!"
+ *       409:
+ *         description: Invalid CMS ID provided
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: "Invalid CMS ID"
+ *       500:
+ *         description: Internal server error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: "An unexpected error occurred"
+ */
 router.delete(
     "/delete/:id",
     makeRequest,
@@ -575,5 +655,96 @@ router.delete(
         next();
     },
     CMSCtrl.deleteCms)
+
+/**
+* @swagger
+* /api/v1/admin/cms/cms-by-code/{code}:
+*   get:
+*     summary: Get CMS Entry by Code
+*     description: Retrieve a specific CMS entry by its unique code. Only active (status = 1) CMS entries are returned.
+*     tags:
+*       - Admin CMS
+*     security:
+*       - adminAuth: []
+*     parameters:
+*       - name: code
+*         in: path
+*         required: true
+*         description: The unique CMS code used to identify a CMS entry
+*         schema:
+*           type: string
+*           example: "A1B2C3D4"
+*     responses:
+*       200:
+*         description: CMS entry retrieved successfully
+*         content:
+*           application/json:
+*             schema:
+*               type: object
+*               properties:
+*                 message:
+*                   type: string
+*                   example: "CMS has been retrieved"
+*                 data:
+*                   type: object
+*                   properties:
+*                     _id:
+*                       type: string
+*                       example: "6656a8f3c25a74b5e4e2cf11"
+*                     page_title:
+*                       type: string
+*                       example: "About Us"
+*                     slug:
+*                       type: string
+*                       example: "about-us"
+*                     description:
+*                       type: string
+*                       example: "Welcome to our updated About Us page. We strive to deliver quality and innovation..."
+*                     banner_image:
+*                       type: string
+*                       example: "https://example.com/uploads/cms/banner/about.webp"
+*                     status:
+*                       type: integer
+*                       enum: [1, 2]
+*                       example: 1
+*                     type:
+*                       type: integer
+*                       enum: [1, 2]
+*                       example: 1
+*                     code:
+*                       type: string
+*                       example: "A1B2C3D4"
+*       404:
+*         description: CMS entry not found for the provided code
+*         content:
+*           application/json:
+*             schema:
+*               type: object
+*               properties:
+*                 message:
+*                   type: string
+*                   example: "No data found"
+*       409:
+*         description: Invalid or missing CMS code
+*         content:
+*           application/json:
+*             schema:
+*               type: object
+*               properties:
+*                 message:
+*                   type: string
+*                   example: "Invalid CMS code"
+*       500:
+*         description: Internal server error
+*         content:
+*           application/json:
+*             schema:
+*               type: object
+*               properties:
+*                 message:
+*                   type: string
+*                   example: "An unexpected error occurred"
+*/
+router.get("/cms-by-code/:code", makeRequest, adminAuth, cacheMiddleware("cms", 500), CMSCtrl.cmsByCode);
 
 module.exports = router;

@@ -74,22 +74,16 @@ const limiter = rateLimit({
 // Apply the rate limiting middleware to all requests.
 app.use(limiter);
 
+
+// app.use(cookieParser());
 app.use(cors());
 app.use(helmet());
-// app.use(cookieParser());
 app.use(express.json({ limit: "100mb" }));
 app.use(express.urlencoded({ extended: false }));
 app.use("/public", express.static(path.join(__dirname, "../public")));
 app.use(morgan("dev"));
 // app.use(loggingMiddleware);
-app.use("/api", require("./routes"));
 
-app.post("/error", (req, res) => {
-  console.log("Crashing server intentionally");
-  process.exit(1);
-});
-
-// gate all requests until DB is connected (allow health)
 app.use(function (req, res, next) {
   if (req.path === "/health") return next();
   if (!isDatabaseConnected()) {
@@ -99,6 +93,16 @@ app.use(function (req, res, next) {
   }
   next();
 });
+
+app.use("/api", require("./routes"));
+
+app.post("/error", (req, res) => {
+  console.log("Crashing server intentionally");
+  process.exit(1);
+});
+
+// gate all requests until DB is connected (allow health)
+
 
 app.use((req, res, next) => {
   const error = new Error("Not Found");
