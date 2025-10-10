@@ -5,4 +5,5 @@ module.exports = {
     adminAuth: require("./adminAuth"),
     makeRequest: require("./make-request"),
     cacheMiddleware: require("./cache"),
+    shutDownGracefully: require("./shutDown"),
 };

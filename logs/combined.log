@@ -1,0 +1,9 @@
+{"level":"info","message":{"contentLength":"0","level":"http","method":"GET","responseTimeMs":6.444,"status":401,"url":"/api-docs/"},"timestamp":"2025-10-10T06:46:44.522Z"}
+{"level":"info","message":{"level":"http","method":"GET","responseTimeMs":12.981,"status":304,"url":"/api-docs/"},"timestamp":"2025-10-10T06:47:13.314Z"}
+{"level":"info","message":{"level":"http","method":"POST","responseTimeMs":null,"status":null,"url":"/api/v1/admin/login"},"timestamp":"2025-10-10T06:47:13.324Z"}
+{"level":"info","message":{"level":"http","method":"POST","responseTimeMs":null,"status":null,"url":"/api/v1/admin/login"},"timestamp":"2025-10-10T06:47:13.330Z"}
+{"level":"info","message":{"level":"http","method":"GET","responseTimeMs":3.88,"status":304,"url":"/api-docs/swagger-ui-standalone-preset.js"},"timestamp":"2025-10-10T06:47:13.427Z"}
+{"level":"info","message":{"level":"http","method":"GET","responseTimeMs":1.187,"status":304,"url":"/api-docs/swagger-ui.css"},"timestamp":"2025-10-10T06:47:13.437Z"}
+{"level":"info","message":{"level":"http","method":"GET","responseTimeMs":8.571,"status":304,"url":"/api-docs/swagger-ui-bundle.js"},"timestamp":"2025-10-10T06:47:13.437Z"}
+{"level":"info","message":{"level":"http","method":"GET","responseTimeMs":7.245,"status":304,"url":"/api-docs/swagger-ui-init.js"},"timestamp":"2025-10-10T06:47:13.438Z"}
+{"level":"info","message":{"level":"http","method":"GET","responseTimeMs":5.35,"status":304,"url":"/api-docs/favicon-32x32.png"},"timestamp":"2025-10-10T06:47:14.100Z"}

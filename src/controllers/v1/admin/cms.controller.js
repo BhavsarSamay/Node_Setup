@@ -312,9 +312,9 @@ exports.deleteCms = async (req, res, next) => {
         if (!existingCms) {
             return response.notFound(0, "CMS not found!").send(res);
         }
-        const deletedCms = await CMSService.deleteCms(id);
+        // const deletedCms = await CMSService.deleteCms(id);
 
-        return response.successResponse(1, "CMS deleted successfully", deletedCms).send(res);
+        return response.successResponse(1, "CMS deleted successfully").send(res);
 
     }
     catch (error) {

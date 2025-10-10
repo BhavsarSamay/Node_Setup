@@ -2,8 +2,8 @@ const winston = require("winston");
 const path = require("path");
 
 // Ensure logs folder exists
-const logDir = path.join(__dirname, "../../logs");
-console.log(logDir, " logDir");
+const logDir = path.join(__dirname, "../../losg");
+// console.log(logDir, " logDir");
 
 const logger = winston.createLogger({
     level: "info",
@@ -22,6 +22,6 @@ const logger = winston.createLogger({
         }),
     ],
 });
-console.log(logger, " logger");
+// console.log(logger, " logger");
 
 module.exports = logger;

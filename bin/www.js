@@ -1,4 +1,4 @@
-require("dotenv").config();
+require("dotenv").config({ quiet: true });
 const clc = require("cli-color");
 const http = require("http");
 const cluster = require("cluster");

@@ -12,7 +12,7 @@ const redisClient = require("./config/redis");
 const client = require("prom-client");
 const compression = require("compression");
 const { notFoundHandler, globalErrorHandler } = require("./middleware/errorHandler");
-
+const { shutDownGracefully } = require("./middleware");
 const app = express();
 
 client.collectDefaultMetrics();
@@ -97,7 +97,10 @@ app.use("/api", require("./routes"));
 
 app.post("/error", (req, res) => {
     console.log("Crashing server intentionally");
-    process.exit(1);
+    throw new Error("Intentional Server Crash");
+    // setTimeout(() => {
+    //     throw new Error("Test uncaught exception!");
+    // }, 1000);
 });
 
 // 404 handler
@@ -106,21 +109,19 @@ app.use(notFoundHandler);
 app.use(globalErrorHandler);
 
 // Graceful shutdown
-process.on("SIGTERM", async () => {
-    console.log("Shutting down gracefully...");
-    try {
-        await redisClient.quit();
-        console.log("Redis connection closed.");
-    } catch (err) {
-        console.error("Error closing Redis:", err.message);
-    }
-    process.exit(0);
+process.on("SIGTERM", () => shutDownGracefully(0));
+process.on("SIGINT", () => shutDownGracefully(0));
+
+process.on("unhandledRejection", (reason, promise) => {
+    console.error("💥 Unhandled Rejection:", reason);
+    shutDownGracefully(1);
 });
 
-process.on("SIGINT", async () => {
-    console.log("Closing connections...");
-    await redisClient.quit();
-    process.exit(0);
+process.on("uncaughtException", (err) => {
+    console.log("reached uncaught exception handler");
+    console.error("💣 Uncaught Exception:", err);
+    shutDownGracefully(1);
 });
 
 module.exports = app;
+

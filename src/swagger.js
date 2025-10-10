@@ -1,5 +1,5 @@
 const swaggerJsdoc = require("swagger-jsdoc");
-require("dotenv").config();
+require("dotenv").config({ quiet: true });
 
 
 const options = {
