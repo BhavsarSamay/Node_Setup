@@ -1,12 +1,12 @@
-const mongoose = require("mongoose");
-const { commonUtil } = require("../../../utils");
-const { CMSService } = require("../../../services/index");
-const path = require("path");
-const fs = require("fs");
-const response = require("../../../responses");
+import mongoose from "mongoose";
+import { commonUtil } from "../../../utils/index.js";
+import { CMSService } from "../../../services/index.js";
+import path from "path";
+import fs from "fs";
+import response from "../../../responses/index.js";
 
 // Add CMS
-exports.addCms = async (req, res, next) => {
+export const addCms = async (req, res, next) => {
     try {
 
         const { page_title, content, type, sub_title } = req.body;
@@ -74,7 +74,7 @@ exports.addCms = async (req, res, next) => {
 };
 
 // Get CMS details by id
-exports.getCmsById = async (req, res, next) => {
+export const getCmsById = async (req, res, next) => {
     try {
         if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
             return response.failConflict(0, "Invalid user ID").send(res);
@@ -104,7 +104,7 @@ exports.getCmsById = async (req, res, next) => {
 };
 
 // CMS update status
-exports.updateCmsStatus = async (req, res, next) => {
+export const updateCmsStatus = async (req, res, next) => {
     const id = req.params.id;
     if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
 
@@ -143,7 +143,7 @@ exports.updateCmsStatus = async (req, res, next) => {
 };
 
 // Get all CMS details
-exports.getCmsList = async (req, res, next) => {
+export const getCmsList = async (req, res, next) => {
     let { limit, page, search, type } = req.query;
     if ([null, undefined, "", 1, "null", "undefined"].includes(page)) {
         page = 1;
@@ -190,7 +190,7 @@ exports.getCmsList = async (req, res, next) => {
 };
 
 // Update CMS by id
-exports.updateCms = async (req, res, next) => {
+export const updateCms = async (req, res, next) => {
     try {
         const { id } = req.params;
 
@@ -221,11 +221,9 @@ exports.updateCms = async (req, res, next) => {
         updateObject.sub_title = sub_title;
         // }
 
-        const rootDir = path.resolve(__dirname, "../../../..");
-        console.log(rootDir, " rootDir");
+        const rootDir = path.resolve("./");
 
         if (req.file) {
-            console.log("File uploaded:", req.file);
             let cms_image = await commonUtil.convertToWebP(
                 req.file.path,
                 process.env.CMS_BANNER
@@ -301,7 +299,7 @@ exports.updateCms = async (req, res, next) => {
 };
 
 // Delete CMS by id
-exports.deleteCms = async (req, res, next) => {
+export const deleteCms = async (req, res, next) => {
     try {
         const id = req.params.id;
 
@@ -323,7 +321,7 @@ exports.deleteCms = async (req, res, next) => {
 }
 
 // Get CMS details by code for users
-exports.cmsByCode = async (req, res, next) => {
+export const cmsByCode = async (req, res, next) => {
     try {
         const { code } = req.params;
 
@@ -349,6 +347,35 @@ exports.cmsByCode = async (req, res, next) => {
 
         response.successResponse(1, "CMS has been retrieved", result).send(res);
 
+    } catch (error) {
+        next(error);
+    }
+};
+
+export const cmsByType = async (req, res, next) => {
+    try {
+
+        const { type } = req.params;
+
+        if (!type || isNaN(type)) {
+            return response.failConflict(0, "Invalid CMS type").send(res);
+        }
+        const cms = await CMSService.findOne({ type: Number(type), status: 1 });
+
+        if (!cms) {
+            return response.notFound(0, "No data found", []).send(res);
+        }
+        let result = cms.toObject ? cms.toObject() : cms;
+
+        delete result.createdAt;
+        delete result.updatedAt;
+        delete result.__v;
+
+        if (result.banner_image) {
+            result.banner_image = `${process.env.SITE_URL}${process.env.CMS_BANNER}${result.banner_image}`;
+        }
+
+        response.successResponse(1, "CMS has been retrieved", result).send(res);
     } catch (error) {
         next(error);
     }

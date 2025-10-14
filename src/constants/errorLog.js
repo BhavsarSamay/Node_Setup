@@ -1,9 +1,9 @@
-const moment = require("moment-timezone");
-const fs = require("fs");
-const path = require("path");
+import moment from "moment-timezone";
+import fs from "fs";
+import path from "path";
 const logFolder = "./Logs/Error_log";
 
-exports.writeErrorLog = async (req, error) => {
+const writeErrorLog = async (req, error) => {
   try {
     if (!fs.existsSync(logFolder)) {
       fs.mkdirSync(logFolder, { recursive: true });
@@ -43,4 +43,4 @@ exports.writeErrorLog = async (req, error) => {
   fs.appendFileSync(logFilePath, logEntry);
 };
 
-
+export default writeErrorLog;

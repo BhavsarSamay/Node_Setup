@@ -1,20 +1,14 @@
-const { db } = require("../models");
-const mongoose = require("mongoose");
+import { db } from "../models/index.js";
+import mongoose from "mongoose";
 
-const findOne = async (findObj) => {
+export const findOne = async (findObj) => {
     return await db.TFA_Model.findOne(findObj);
 };
 
-const deleteOne = async (deleteObj) => {
+export const deleteOne = async (deleteObj) => {
     db.TFA_Model.deleteOne(deleteObj);
 }
 
-const create = async (data) => {
+export const create = async (data) => {
     return await db.TFA_Model(data).save();
-};
-
-module.exports = {
-    findOne,
-    deleteOne,
-    create
 };

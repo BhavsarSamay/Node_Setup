@@ -1,4 +1,4 @@
-const Joi = require("joi");
+import Joi from "joi";
 
 const cmsValidate = {
     addCms: Joi.object({
@@ -36,4 +36,4 @@ const cmsValidate = {
     }),
 };
 
-module.exports = { cmsValidate };
+export { cmsValidate };

@@ -1,3 +1,3 @@
-module.exports = {
-    AdminModule: require("./admin"),
-};
+import * as AdminModule from "./admin/index.js";
+
+export { AdminModule };

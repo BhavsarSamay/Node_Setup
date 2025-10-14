@@ -1,4 +1,4 @@
-const Joi = require("joi");
+import Joi from "joi";
 
 const adminValidate = {
     addAdmin: Joi.object({
@@ -92,4 +92,4 @@ const adminValidate = {
     }),
 };
 
-module.exports = { adminValidate };
+export { adminValidate };

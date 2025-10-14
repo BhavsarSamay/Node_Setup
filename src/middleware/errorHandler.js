@@ -1,22 +1,21 @@
-const helper = require("../constants/errorLog");
+import writeErrorLog from "../constants/errorLog.js";
 
-function notFoundHandler(req, res, next) {
-    console.log("reached 404 handler")
+export function notFoundHandler(req, res, next) {
     const error = new Error("Not Found");
     error.status = 404;
     next(error);
 }
 
-async function globalErrorHandler(error, req, res, next) {
-    console.log("Reached error handler");
+export async function globalErrorHandler(error, req, res, next) {
     const status = error.status || 500;
 
     if (status === 500) {
-        await helper.writeErrorLog(req, error);
-        return res.status(status).json({ message: "Internal Server Error" });
+        await writeErrorLog(req, error);
+        return res.status(status).json({
+            message: "Internal Server Error",
+            error: error.message,
+        });
     }
 
     return res.status(status).json({ message: error.message });
 }
-
-module.exports = { notFoundHandler, globalErrorHandler };

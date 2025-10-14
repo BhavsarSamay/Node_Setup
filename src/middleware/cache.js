@@ -1,4 +1,4 @@
-const redisClient = require("../config/redis");
+import redisClient from "../config/redis.js";
 
 const cacheMiddleware = (moduleName = "general", ttl = 60) => {
     return async (req, res, next) => {
@@ -7,7 +7,6 @@ const cacheMiddleware = (moduleName = "general", ttl = 60) => {
 
             const userId = req.userData ? req.userData._id.toString() : "guest";
             const key = `cache:${userId}:${moduleName}:${req.originalUrl}`;
-            console.log("Cache Key:", key);
 
             const cachedData = await redisClient.get(key);
             if (cachedData) {
@@ -52,9 +51,9 @@ cacheMiddleware.clearCache = async (userId = "", moduleName = "", url = "") => {
             if (keys.length > 0) await redisClient.del(keys);
             console.log("🗑 Entire cache cleared");
         }
-    } catch (err) { 
+    } catch (err) {
         console.error("Error clearing cache:", err);
     }
 };
 
-module.exports = cacheMiddleware;
+export default cacheMiddleware;

@@ -1,21 +1,18 @@
-const express = require("express");
+import express from "express";
 const router = express.Router();
-const multer = require("multer");
-const fs = require("fs");
+import path from "path";
+import multer from "multer";
+import fs from "fs";
 const folderPath = process.env.ADMIN_PROFILE || "public/uploads/admin/";
 // const adminController = require("../../controller/admin/adminController");
-const { AdminCtrl } = require("../../../controllers/v1/admin");
-const { adminAuth } = require("../../../middleware");
-const { makeRequest } = require("../../../middleware");
+import { AdminCtrl } from "../../../controllers/v1/admin/index.js";
+import { adminAuth, makeRequest, cacheMiddleware } from "../../../middleware/index.js";
 // const helper = require("../../helper/helper");
 // const { commonUtil } = require("../../../utils")
-const { joiValidate } = require("../../../utils");
-const { adminValidate } = require("../../../validators");
-const { multerUtil } = require("../../../utils");
-const { createMulterUpload } = require("../../../utils/multer.util");
-const path = require("path");
+import { joiValidate } from "../../../utils/index.js";
+import { adminValidate } from "../../../validators/index.js";
+import { multerUtil } from "../../../utils/index.js";
 const absoluteFolderPath = path.resolve(folderPath);
-const cacheMiddleware = require("../../../middleware/cache");
 
 const upload = multerUtil.createMulterUpload(absoluteFolderPath, [
     "image/png",
@@ -24,63 +21,6 @@ const upload = multerUtil.createMulterUpload(absoluteFolderPath, [
     "image/gif",
     "image/svg+xml",
 ]);
-// const folderPath = process.env.ADMIN_PROFILE_IMAGE_PATH || "public/uploads/admin/";
-
-// try {
-//     if (!fs.existsSync(folderPath)) {
-//         fs.mkdirSync(folderPath, { recursive: true });
-//     }
-// } catch (error) {
-//     console.log(error);
-// }
-
-// // Set up storage configuration
-// const storage = multer.diskStorage({
-//     destination: function (req, file, cb) {
-//         cb(null, folderPath);
-//     },
-//     filename: function (req, file, cb) {
-//         const sanitizedFileName =
-//             commonUtil.generateRandomString(5) +
-//             "-" +
-//             sanitizeFileName(file.originalname);
-//         cb(null, sanitizedFileName);
-//     },
-// });
-
-// // File filter to restrict allowed file types
-// const fileFilter = (req, file, cb) => {
-//     const allowedMimeTypes = [
-//         "image/png",    
-//         "image/jpg",
-//         "image/jpeg",
-//         "image/gif",
-//         "image/svg+xml",
-//     ];
-
-//     if (allowedMimeTypes.includes(file.mimetype)) {
-//         cb(null, true);
-//     } else {
-//         cb(
-//             new Error("Only .png, .jpg, .gif, and .jpeg formats are allowed!"),
-//             false
-//         );
-//     }
-// };
-
-// // Upload settings
-// const upload = multer({
-//     storage: storage,
-//     limits: {
-//         fileSize: 1024 * 1024 * 10,
-//     },
-//     fileFilter: fileFilter,
-// });
-
-// Function to sanitize file names
-// const sanitizeFileName = (filename) => {
-//     return filename.replace(/[^a-zA-Z0-9.]/g, "_"); // Replace unwanted characters
-// };
 
 /**
  * @swagger
@@ -154,7 +94,7 @@ const upload = multerUtil.createMulterUpload(absoluteFolderPath, [
  *                   type: string
  *                   example: Internal Server Error
  */
-router.post("/add", makeRequest, upload.single("profile_pic"), joiValidate(adminValidate.adminValidate.addAdmin), AdminCtrl.addAdmin);
+router.post("/add", makeRequest, upload.single("profile_pic"), joiValidate(adminValidate.addAdmin), AdminCtrl.addAdmin);
 
 /**
  * @swagger
@@ -239,7 +179,7 @@ router.post("/add", makeRequest, upload.single("profile_pic"), joiValidate(admin
  *                     items:
  *                       type: string
  */
-router.post("/login", makeRequest, joiValidate(adminValidate.adminValidate.login), AdminCtrl.adminLogin);
+router.post("/login", makeRequest, joiValidate(adminValidate.login), AdminCtrl.adminLogin);
 
 /**
  * @swagger
@@ -311,7 +251,7 @@ router.post("/login", makeRequest, joiValidate(adminValidate.adminValidate.login
  *                   type: string
  *                   example: Email already exists
  */
-router.put("/update", makeRequest, adminAuth, upload.single("profile_pic"), joiValidate(adminValidate.adminValidate.editAdmin), AdminCtrl.editAdmin);
+router.put("/update", makeRequest, adminAuth, upload.single("profile_pic"), joiValidate(adminValidate.editAdmin), AdminCtrl.editAdmin);
 
 /**
  * @swagger
@@ -392,7 +332,7 @@ router.put("/update", makeRequest, adminAuth, upload.single("profile_pic"), joiV
  *                     items:
  *                       type: string
  */
-router.put("/change_password", makeRequest, adminAuth, joiValidate(adminValidate.adminValidate.changePassword), AdminCtrl.changePassword);
+router.put("/change_password", makeRequest, adminAuth, joiValidate(adminValidate.changePassword), AdminCtrl.changePassword);
 
 /**
  * @swagger
@@ -446,7 +386,7 @@ router.put("/change_password", makeRequest, adminAuth, joiValidate(adminValidate
  *       500:
  *         description: Internal server error
  */
-router.put("/update-status", makeRequest, adminAuth, joiValidate(adminValidate.adminValidate.updateStatus), AdminCtrl.updateStatus);
+router.put("/update-status", makeRequest, adminAuth, joiValidate(adminValidate.updateStatus), AdminCtrl.updateStatus);
 
 /**
  * @swagger
@@ -519,7 +459,7 @@ router.put("/update-status", makeRequest, adminAuth, joiValidate(adminValidate.a
  *                     items:
  *                       type: string
  */
-router.post("/send-email", makeRequest, joiValidate(adminValidate.adminValidate.sendMail), AdminCtrl.sendMail);
+router.post("/send-email", makeRequest, joiValidate(adminValidate.sendMail), AdminCtrl.sendMail);
 
 /**
  * @swagger
@@ -615,7 +555,7 @@ router.post("/send-email", makeRequest, joiValidate(adminValidate.adminValidate.
  *                     items:
  *                       type: string
  */
-router.post("/verify-otp", makeRequest, joiValidate(adminValidate.adminValidate.checkOTP), AdminCtrl.checkOTP);
+router.post("/verify-otp", makeRequest, joiValidate(adminValidate.checkOTP), AdminCtrl.checkOTP);
 
 /**
  * @swagger
@@ -710,4 +650,4 @@ router.post(
     AdminCtrl.logout
 );
 
-module.exports = router;
+export default router;

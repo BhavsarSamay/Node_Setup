@@ -1,11 +1,11 @@
-const redis = require("redis");
+import redis from "redis";
 
 const client = redis.createClient({
-  url: "redis://127.0.0.1:6379" // default host and port
+  url: "redis://127.0.0.1:6379"
 });
 
 client.on("error", (err) => console.error("Redis Client Error", err));
 
-client.connect(); // For redis v4+
+await client.connect();
 
-module.exports = client;
+export default client;

@@ -1,12 +1,10 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 const TwoFactorAuthenticationSchema = mongoose.Schema(
     {
         token: { type: String, require: true },
         code: { type: Number, require: true },
     },
-    { timestamps: true }    
+    { timestamps: true }
 );
-module.exports = mongoose.model(
-    "TwoFactorAuthentication",
-    TwoFactorAuthenticationSchema
-);
+
+export default mongoose.model("TwoFactorAuthentication", TwoFactorAuthenticationSchema);

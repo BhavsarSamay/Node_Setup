@@ -1,14 +1,14 @@
-const multer = require("multer");
-const fs = require("fs");
-const path = require("path");
-const commonUtil = require("../utils/common.util"); // adjust path if needed
+import multer from "multer";
+import fs from "fs";
+import path from "path";
+import { generateRandomString } from "../utils/common.util.js"; // adjust path if needed
 
 const sanitizeFileName = (filename) => {
     return filename.replace(/[^a-zA-Z0-9.]/g, "_");
 };
 
-const createMulterUpload = (folderPath, allowedMimeTypes = []) => {
-    const absoluteFolderPath = path.resolve(folderPath);
+export const createMulterUpload = (folderPath, allowedMimeTypes = []) => {
+    const absoluteFolderPath = path.resolve(folderPath);    
 
     try {
         if (!fs.existsSync(absoluteFolderPath)) {
@@ -24,7 +24,7 @@ const createMulterUpload = (folderPath, allowedMimeTypes = []) => {
         },
         filename: function (req, file, cb) {
             const sanitizedFileName =
-                commonUtil.generateRandomString(5) + "-" + sanitizeFileName(file.originalname);
+                generateRandomString(5) + "-" + sanitizeFileName(file.originalname);
             cb(null, sanitizedFileName);
         },
     });
@@ -49,4 +49,3 @@ const createMulterUpload = (folderPath, allowedMimeTypes = []) => {
     });
 };
 
-module.exports = { createMulterUpload };

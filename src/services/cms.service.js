@@ -1,22 +1,22 @@
-const { db } = require("../models");
-const mongoose = require("mongoose");
+import { db } from "../models/index.js";
+import mongoose from "mongoose";
 
-const createCms = async (data) => {
+export const createCms = async (data) => {
     const cms = new db.CMS_Model(data);
     return await cms.save();
 };
 
-const getCmsById = async (id) => {
+export const getCmsById = async (id) => {
     if (!mongoose.Types.ObjectId.isValid(id)) return null;
     return await db.CMS_Model.findById(id)
 };
 
-const updateCmsById = async (id, updateObj) => {
+export const updateCmsById = async (id, updateObj) => {
     return await db.CMS_Model.findByIdAndUpdate(id, updateObj, { new: true });
 };
 
 
-const listCms = async (matchObject, options) => {
+export const listCms = async (matchObject, options) => {
     const aggregate = db.CMS_Model.aggregate([
         { $sort: { createdAt: -1 } },
         { $match: matchObject },
@@ -36,19 +36,10 @@ const listCms = async (matchObject, options) => {
     return await db.CMS_Model.aggregatePaginate(aggregate, options);
 };
 
-const deleteCms = async (id) => {
+export const deleteCms = async (id) => {
     return await db.CMS_Model.findByIdAndDelete(id);
 }
 
-const findOne = async (findObj) => {
+export const findOne = async (findObj) => {
     return await db.CMS_Model.findOne(findObj);
 }
-
-module.exports = {
-    createCms,
-    getCmsById,
-    updateCmsById,
-    listCms,
-    findOne,
-    deleteCms
-};

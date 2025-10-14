@@ -1,8 +1,8 @@
 // const CMSModel = require("../models/cmsModel");
-const nodemailer = require("nodemailer");
-const fs = require("fs");
+import nodemailer from "nodemailer";
+import fs from "fs";
 
-exports.sendMail = async (to, subject, message, attachments = []) => {
+export const sendMail = async (to, subject, message, attachments = []) => {
     try {
         let transporter = nodemailer.createTransport({
             host: process.env.MAIL_HOST, //"mail.saturncube.com",
@@ -27,7 +27,7 @@ exports.sendMail = async (to, subject, message, attachments = []) => {
     }
 };
 
-exports.emailTemplate = async (data, type) => {
+export const emailTemplate = async (data, type) => {
     let htmlContent;
 
     if (type == 1) {
@@ -41,7 +41,7 @@ exports.emailTemplate = async (data, type) => {
     return htmlContent;
 };
 
-exports.template2 = async (data, code) => {
+export const template2 = async (data, code) => {
     htmlContent = fs.readFileSync("./template/base_template.html", "utf-8");
 
     let Content = await CMSModel.findOne({
@@ -71,7 +71,7 @@ exports.template2 = async (data, code) => {
     return null;
 };
 
-exports.renderFileTemplate = (data, absoluteFilePath) => {
+export const renderFileTemplate = (data, absoluteFilePath) => {
     try {
         if (!fs.existsSync(absoluteFilePath)) {
             throw new Error("Template file not found");

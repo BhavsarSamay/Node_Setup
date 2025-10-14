@@ -1,19 +1,20 @@
-const fs = require("fs");
-const path = require("path");
-const sharp = require("sharp");
+import fs from "fs";
+import path from "path";
+import sharp from "sharp";
 
-exports.getSlugName = (title) => {
+export const getSlugName = (title) => {
     const titleLOwerCase = title.toLowerCase();
     const slug = titleLOwerCase.replace(/ /g, "-");
     return slug;
 };
 
-exports.convertToWebP = async (
+export const convertToWebP = async (
     filePath,
     outputDir,
     uploadthumb = "",
     boolean
 ) => {
+    console.log("reached convert to webp")
     try {
         if (!fs.existsSync(filePath)) {
             throw new Error("File not found");
@@ -67,10 +68,10 @@ exports.convertToWebP = async (
     }
 };
 
-exports.resizeImageThumb = async (name, imagePath, outputFolder) => {
+export const resizeImageThumb = async (name, imagePath, outputFolder) => {
     try {
         // Ensure output folder exists
-        if (!fs.existsSync(outputFolder)) {
+        if (!fs.existsSync(outputFolder)) { 
             fs.mkdirSync(outputFolder, { recursive: true });
         }
 
@@ -96,7 +97,7 @@ exports.resizeImageThumb = async (name, imagePath, outputFolder) => {
     }
 };
 
-exports.generateRandomString = (length, isNumber = false) => {
+export const generateRandomString = (length, isNumber = false) => {
     var result = "";
     if (isNumber) {
         var characters = "123456789";
@@ -111,7 +112,7 @@ exports.generateRandomString = (length, isNumber = false) => {
     return result;
 };
 
-exports.getImageUrl = async (filename, name = "AD") => {
+export const getImageUrl = async (filename, name = "AD") => {
     if (filename === "" || filename === undefined || filename === null) {
         filename =
             "https://ui-avatars.com/api/?name=" +

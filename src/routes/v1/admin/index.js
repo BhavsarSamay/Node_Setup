@@ -1,8 +1,10 @@
-const express = require("express");
+import express from "express";
+import adminRoutes from "./admin.routes.js";
+import cmsRoutes from "./cms.routes.js";
+
 const router = express.Router();
 
-router.use("/", require("./admin.routes"));
-router.use("/cms", require("./cms.routes"));
+router.use("/", adminRoutes);
+router.use("/cms", cmsRoutes);
 
-
-module.exports = router;
+export default router;

@@ -1,4 +1,4 @@
-const redisClient = require("../config/redis");
+import redisClient from "../config/redis.js";
 
 async function shutdownGracefully(exitCode = 0) {
     console.log("Shutting down gracefully...");
@@ -14,4 +14,4 @@ async function shutdownGracefully(exitCode = 0) {
     }
 }
 
-module.exports = shutdownGracefully;
+export default shutdownGracefully;

@@ -1,4 +1,5 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
+
 mongoose.set("strictQuery", false);
 
 let databaseConnected = false;
@@ -54,9 +55,4 @@ async function waitForDatabaseReady() {
   await connectDatabase();
 }
 
-module.exports = {
-  mongoose,
-  connectDatabase,
-  isDatabaseConnected,
-  waitForDatabaseReady,
-};
+export { mongoose, connectDatabase, isDatabaseConnected, waitForDatabaseReady };

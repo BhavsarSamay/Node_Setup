@@ -1,6 +1,6 @@
-const mongoose = require("mongoose");
-let aggregatePaginate = require("mongoose-aggregate-paginate-v2");
-let mongoosePaginate = require("mongoose-paginate-v2");
+import mongoose from "mongoose";
+import aggregatePaginate from "mongoose-aggregate-paginate-v2";
+import mongoosePaginate from "mongoose-paginate-v2";
 
 const cmsSchema = new mongoose.Schema(
     {
@@ -44,4 +44,6 @@ const cmsSchema = new mongoose.Schema(
 
 cmsSchema.plugin(aggregatePaginate);
 cmsSchema.plugin(mongoosePaginate);
-module.exports = mongoose.model("cms", cmsSchema);
+
+export default mongoose.model("cms", cmsSchema);
+

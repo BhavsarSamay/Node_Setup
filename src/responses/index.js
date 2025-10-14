@@ -14,7 +14,7 @@ class Reply {
     }
 }
 
-module.exports = {
+const response = {
     successResponse: (code, message, data) => {
         return new Reply(200, code, true, message, data);
     },
@@ -59,3 +59,5 @@ module.exports = {
         return new Reply(419, code, false, message, data, err);
     },
 };
+
+export default response;

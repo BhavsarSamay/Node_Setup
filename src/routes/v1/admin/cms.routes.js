@@ -1,19 +1,19 @@
-const express = require("express");
+import express from "express";
+import path from "path";
+import { CMSCtrl } from "../../../controllers/v1/admin/index.js";
+import { adminAuth } from "../../../middleware/index.js";
+import { makeRequest } from "../../../middleware/index.js";
+import { joiValidate } from "../../../utils/index.js";
+import { cmsValidate } from "../../../validators/index.js";
+import { multerUtil } from "../../../utils/index.js";
+import cacheMiddleware from "../../../middleware/cache.js";
+
 const router = express.Router();
+
 const folderPath = process.env.CMS_BANNER || "public/uploads/cms/";
 const folderPaththumbnail = process.env.CMS_BANNER_THUMBNAIL || "public/uploads/cmss/";
-const { CMSCtrl } = require("../../../controllers/v1/admin");
-const { adminAuth } = require("../../../middleware");
-const { makeRequest } = require("../../../middleware");
-// const helper = require("../../helper/helper");
-// const { commonUtil } = require("../../../utils")
-const { joiValidate } = require("../../../utils");
-const { cmsValidate } = require("../../../validators");
-const { multerUtil } = require("../../../utils");
-const path = require("path");
 const absoluteFolderPath = path.resolve(folderPath);
 const absoluteFolderPaththumbnail = path.resolve(folderPaththumbnail);
-const cacheMiddleware = require("../../../middleware/cache");
 
 const uploadthumbnail = multerUtil.createMulterUpload(absoluteFolderPaththumbnail, [
     "image/png",
@@ -118,7 +118,7 @@ router.post(
     makeRequest,
     adminAuth,
     upload.single("banner_image"),
-    joiValidate(cmsValidate.cmsValidate.addCms),
+    joiValidate(cmsValidate.addCms),
     async (req, res, next) => {
         await cacheMiddleware.clearCache(req.userData._id, "cms");
         next();
@@ -255,7 +255,7 @@ router.put(
     makeRequest,
     adminAuth,
     upload.single("banner_image"),
-    joiValidate(cmsValidate.cmsValidate.updateCms),
+    joiValidate(cmsValidate.updateCms),
     async (req, res, next) => {
         await cacheMiddleware.clearCache(req.userData._id, "cms");
         next();
@@ -356,7 +356,7 @@ router.put(
     "/change-cms-status/:id",
     makeRequest,
     adminAuth,
-    joiValidate(cmsValidate.cmsValidate.updateStatus),
+    joiValidate(cmsValidate.updateStatus),
     async (req, res, next) => {
         await cacheMiddleware.clearCache(req.userData._id, "cms");
         next();
@@ -747,4 +747,4 @@ router.delete(
 */
 router.get("/cms-by-code/:code", makeRequest, adminAuth, cacheMiddleware("cms", 500), CMSCtrl.cmsByCode);
 
-module.exports = router;
+export default router;

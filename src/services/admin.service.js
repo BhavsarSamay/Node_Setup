@@ -1,11 +1,11 @@
-const { db } = require("../models");
-const mongoose = require("mongoose");
+import { db } from "../models/index.js";
+import mongoose from "mongoose";
 
-const createAdmin = async (data) => {
+export const createAdmin = async (data) => {
     return await db.Admin.create(data);
 };
 
-const findByEmail = async (email) => {
+export const findByEmail = async (email) => {
     const adminData = await db.Admin.aggregate([
         {
             $match: {
@@ -19,21 +19,19 @@ const findByEmail = async (email) => {
     return adminData[0];
 };
 
-const getAdminById = async (id) => {
+export const getAdminById = async (id) => {
     return await db.Admin.findById(id);
 };
 
-const updateAdminById = async (id, updateObj) => {
+export const updateAdminById = async (id, updateObj) => {
     return await db.Admin.findByIdAndUpdate(id, { $set: updateObj }, { new: true });
 };
 
-
-const findOne = async (findObj) => {
+export const findOne = async (findObj) => {
     return await db.Admin.findOne(findObj);
 };
 
-
-const getAuthData = async (id) => {
+export const getAuthData = async (id) => {
     const adminData = await db.Admin.aggregate([
         { $match: { _id: new mongoose.Types.ObjectId(id) } },
         {
@@ -46,15 +44,5 @@ const getAuthData = async (id) => {
             },
         },
     ]);
-
     return adminData[0];
-};
-
-module.exports = {
-    createAdmin,
-    findByEmail,
-    getAdminById,
-    updateAdminById,
-    getAuthData,
-    findOne
 };

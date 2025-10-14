@@ -1,9 +1,13 @@
-const cacheMiddleware = require("./cache");
-const makeRequest = require("./make-request");
+// const cacheMiddleware = require("./cache");
+// const makeRequest = require("./make-request");
+import adminAuth from "./adminAuth.js";
+import makeRequest from "./make-request.js";
+import cacheMiddleware from "./cache.js";
+import shutDownGracefully from "./shutDown.js";
 
-module.exports = {
-    adminAuth: require("./adminAuth"),
-    makeRequest: require("./make-request"),
-    cacheMiddleware: require("./cache"),
-    shutDownGracefully: require("./shutDown"),
+export {
+    adminAuth,
+    makeRequest,
+    cacheMiddleware,
+    shutDownGracefully
 };

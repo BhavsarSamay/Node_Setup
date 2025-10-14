@@ -1,9 +1,9 @@
-const fs = require("fs");
-const moment = require("moment");
-const path = require("path");
+import fs from "fs";
+import moment from "moment";
+import path from "path";
 const logFolder = "./Logs/Request_log";
 
-module.exports = async (req, res, next) => {
+const requestLogger = async (req, res, next) => {
 
     try {
         try {
@@ -43,3 +43,5 @@ module.exports = async (req, res, next) => {
         next(error);
     }
 };
+
+export default requestLogger;

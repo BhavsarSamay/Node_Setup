@@ -1,4 +1,4 @@
-module.exports = {
-    AdminCtrl: require("./admin.controller"),
-    CMSCtrl: require("./cms.controller"),
-};
+import * as AdminCtrl from "./admin.controller.js";
+import * as CMSCtrl from "./cms.controller.js";
+
+export { AdminCtrl, CMSCtrl };

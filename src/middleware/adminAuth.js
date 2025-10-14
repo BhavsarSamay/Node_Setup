@@ -1,11 +1,9 @@
 
-const { db } = require("../models")
-const jwt = require("jsonwebtoken");
-const Admin = require("../models/admin.model");
+import { db } from "../models/index.js";
+import jwt from "jsonwebtoken";
 
-module.exports = async (req, res, next) => {
+const adminAuthMiddleware = async (req, res, next) => {
     try {
-        console.log("Admin Auth Middleware");
         const token = req.headers.authorization.split(" ")[1];
         const decoded = await jwt.verify(token, process.env.JWT_KEY);
 
@@ -13,12 +11,12 @@ module.exports = async (req, res, next) => {
         const userData = await db.Admin.findOne({ _id: id });
 
         if (!userData || decoded.version !== userData.version) {
+            a
             return res.status(401).json({
                 message: "Authentication failed. Please try again.",
             });
         }
         req.userData = userData;
-        console.log("Admin Authenticated: cleared");
         next();
     } catch (err) {
         return res.status(401).json({
@@ -26,3 +24,5 @@ module.exports = async (req, res, next) => {
         });
     }
 };
+
+export default adminAuthMiddleware;

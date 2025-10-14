@@ -1,6 +1,6 @@
-const mongoose = require("mongoose");
-let aggregatePaginate = require("mongoose-aggregate-paginate-v2");
-let mongoosePaginate = require("mongoose-paginate-v2");
+import mongoose from "mongoose";
+import aggregatePaginate from "mongoose-aggregate-paginate-v2";
+import mongoosePaginate from "mongoose-paginate-v2";
 
 const adminSchema = mongoose.Schema(
   {
@@ -42,4 +42,4 @@ adminSchema.index({ status: -1 });
 adminSchema.plugin(aggregatePaginate);
 adminSchema.plugin(mongoosePaginate);
 
-module.exports = mongoose.model("admin", adminSchema);
+export default mongoose.model("admin", adminSchema);

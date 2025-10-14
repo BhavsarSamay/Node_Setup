@@ -1,6 +1,6 @@
-const mongoose = require("mongoose");
-let aggregatePaginate = require("mongoose-aggregate-paginate-v2");
-let mongoosePaginate = require("mongoose-paginate-v2");
+import mongoose from "mongoose";
+import aggregatePaginate from "mongoose-aggregate-paginate-v2";
+import mongoosePaginate from "mongoose-paginate-v2";
 
 const RestaurantSchema = mongoose.Schema(
     {
@@ -18,4 +18,4 @@ const RestaurantSchema = mongoose.Schema(
 RestaurantSchema.plugin(aggregatePaginate);
 RestaurantSchema.plugin(mongoosePaginate);
 
-module.exports = mongoose.model("restaurant", RestaurantSchema);
+export default mongoose.model("restaurant", RestaurantSchema);

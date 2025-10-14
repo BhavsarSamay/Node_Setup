@@ -1,17 +1,16 @@
-const mongoose = require("mongoose");
-const jwt = require("jsonwebtoken");
-const bcrypt = require("bcrypt");
-const fs = require("fs");
-const path = require("path");
-const response = require("../../../responses")
-const { commonUtil, emailUtil } = require("../../../utils");
-const { AdminService, TFAService } = require("../../../services");
-const redisClient = require("../../../config/redis");
-const cacheMiddleware = require("../../../middleware/cache");
+import mongoose from "mongoose";
+import jwt from "jsonwebtoken";
+import bcrypt from "bcrypt";
+import fs from "fs";
+import path from "path";
+import response from "../../../responses/index.js";
+import { commonUtil, emailUtil } from "../../../utils/index.js";
+import { AdminService, TFAService } from "../../../services/index.js";
+import redisClient from "../../../config/redis.js";
+import cacheMiddleware from "../../../middleware/cache.js";
 
-exports.addAdmin = async (req, res, next) => {
+export const addAdmin = async (req, res, next) => {
     try {
-
         let { name, email, password } = req.body;
 
         const checkEmail = await AdminService.findByEmail(email);
@@ -27,7 +26,7 @@ exports.addAdmin = async (req, res, next) => {
         };
 
         if (req.file) {
-            const rootDir = path.resolve(__dirname, "../../../..");
+            const rootDir = path.resolve("./");
             const uploadDir = path.join(rootDir, process.env.ADMIN_PROFILE);
 
             if (!fs.existsSync(uploadDir)) {
@@ -36,7 +35,7 @@ exports.addAdmin = async (req, res, next) => {
 
             const webpFileName = await commonUtil.convertToWebP(req.file.path, uploadDir);
 
-            adminObject.profile_pic = webpFileName;
+            adminObject.profile_pic = webpFileName.webpFileName;
         }
 
         await AdminService.createAdmin(adminObject);
@@ -47,7 +46,7 @@ exports.addAdmin = async (req, res, next) => {
     }
 };
 // Admin login
-exports.adminLogin = async (req, res, next) => {
+export const adminLogin = async (req, res, next) => {
     try {
         let { email, password } = req.body;
 
@@ -98,7 +97,7 @@ exports.adminLogin = async (req, res, next) => {
         delete admin.version;
         delete admin.password;
         delete admin.createdAt;
-        delete admin.updatedAt;
+        delete admin.updatedAt; 
         delete admin.__v;
 
         return response.successResponse(1, "Admin Logged in successfully.", { token: jwt_token, result: admin }).send(res);
@@ -108,7 +107,7 @@ exports.adminLogin = async (req, res, next) => {
 };
 
 // // Update the two factor authentication status
-exports.updateStatus = async (req, res, next) => {
+export const updateStatus = async (req, res, next) => {
     try {
         const id = req.userData.id;
 
@@ -125,7 +124,7 @@ exports.updateStatus = async (req, res, next) => {
 };
 
 // // Admin change password
-exports.changePassword = async (req, res, next) => {
+export const changePassword = async (req, res, next) => {
     try {
 
         let { new_password, old_password } = req.body;
@@ -175,7 +174,7 @@ exports.changePassword = async (req, res, next) => {
 };
 
 // // Update Admin
-exports.editAdmin = async (req, res, next) => {
+export const editAdmin = async (req, res, next) => {
     try {
 
         const id = req.userData.id;
@@ -191,18 +190,13 @@ exports.editAdmin = async (req, res, next) => {
             return response.notFound(0, "Admin not found").send(res);
         }
 
-        const rootDir = path.resolve(__dirname, "../../../..");
+        const rootDir = path.resolve("./");
 
         const uploadDir = path.join(rootDir, process.env.ADMIN_PROFILE);
-        console.log("reached")
         if (req.file) {
-            console.log("reached 2")
             // Convert uploaded image to WebP
 
-            console.log(req.file.path, "llllllllllllllllll")
-
             const webpFileName = await commonUtil.convertToWebP(req.file.path, uploadDir);
-
 
             // delete file from upload folder
             if (
@@ -224,7 +218,7 @@ exports.editAdmin = async (req, res, next) => {
                 );
             }
 
-            updateObj.profile_pic = webpFileName; //req.file.filename;
+            updateObj.profile_pic = webpFileName.webpFileName; //req.file.filename;
         }
 
         // Update the name if provided
@@ -260,7 +254,7 @@ exports.editAdmin = async (req, res, next) => {
 };
 
 // // Send Verification Mail
-exports.sendMail = async (req, res, next) => {
+export const sendMail = async (req, res, next) => {
     try {
 
         const { resend, email } = req.body;
@@ -309,7 +303,7 @@ const generateUniqueToken = async () => {
 };
 
 // Check otp
-exports.checkOTP = async (req, res, next) => {
+export const checkOTP = async (req, res, next) => {
 
     const { otp, email } = req.body;
 
@@ -371,7 +365,7 @@ exports.checkOTP = async (req, res, next) => {
 };
 
 // // Retrieve admin data
-exports.auth = async (req, res, next) => {
+export const auth = async (req, res, next) => {
     try {
 
         let user = await AdminService.getAuthData(req.userData.id);
@@ -390,7 +384,7 @@ exports.auth = async (req, res, next) => {
 };
 
 // // Admin Logout
-exports.logout = async (req, res, next) => {
+export const logout = async (req, res, next) => {
     try {
         cacheMiddleware.clearCache(req.userData.id, "admin");
         return response.successResponse(1, "Logged Out Successfully").send(res);

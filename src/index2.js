@@ -1,21 +1,25 @@
-const express = require("express");
-const path = require("path");
-const helmet = require("helmet");
-const cors = require("cors");
-const { rateLimit } = require("express-rate-limit");
-const { isDatabaseConnected } = require("./config/db");
-const morgan = require("morgan");
-const swaggerUi = require("swagger-ui-express");
-const basicAuth = require("express-basic-auth");
-const { swaggerSpec } = require("./swagger");
-const redisClient = require("./config/redis");
-const client = require("prom-client");
-const compression = require("compression");
-const { notFoundHandler, globalErrorHandler } = require("./middleware/errorHandler");
-const { shutDownGracefully } = require("./middleware");
+
+import express from "express";
+import path from "path";
+import helmet from "helmet";
+import cors from "cors";
+import { rateLimit } from "express-rate-limit";
+import { isDatabaseConnected } from "./config/db.js";
+import morgan from "morgan";
+import swaggerUi from "swagger-ui-express";
+import basicAuth from "express-basic-auth";
+import { swaggerSpec } from "./swagger.js";
+import redisClient from "./config/redis.js";
+import client from "prom-client";
+import compression from "compression";
+import { notFoundHandler, globalErrorHandler } from "./middleware/errorHandler.js";
+import { shutDownGracefully } from "./middleware/index.js"; // make sure index.js exists
+import routes from "./routes/index.js"; // update according to your routes file
+
 const app = express();
 
 client.collectDefaultMetrics();
+
 
 (async () => {
     try {
@@ -44,8 +48,11 @@ app.use(express.urlencoded({ extended: false }));
 app.use(morgan("dev"));
 
 app.set("view engine", "ejs");
-app.set("views", path.join(__dirname, "../views"));
-app.use("/public", express.static(path.join(__dirname, "../public")));
+// app.set("views", path.join(__dirname, "../views"));
+app.set("views", path.join(path.dirname(new URL(import.meta.url).pathname), "../views"));
+// app.use("/public", express.static(path.join(__dirname, "../public")));
+app.use("/public", express.static(path.join(path.dirname(new URL(import.meta.url).pathname), "../public")));
+
 
 app.use(
     "/api-docs",
@@ -93,7 +100,7 @@ app.use(function (req, res, next) {
     next();
 });
 
-app.use("/api", require("./routes"));
+app.use("/api", routes);
 
 app.post("/error", (req, res) => {
     console.log("Crashing server intentionally");
@@ -104,7 +111,7 @@ app.post("/error", (req, res) => {
 });
 
 // 404 handler
-app.use(notFoundHandler);   
+app.use(notFoundHandler);
 // Global error handler
 app.use(globalErrorHandler);
 
@@ -123,5 +130,6 @@ process.on("uncaughtException", (err) => {
     shutDownGracefully(1);
 });
 
-module.exports = app;
+// module.exports = app;
+export default app;
 

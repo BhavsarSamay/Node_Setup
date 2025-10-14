@@ -1,4 +1,4 @@
-const responseModel = require("../responses");
+import responseModel from "../responses/index.js";
 
 const joiValidate = (schema, source = "body") => {
     return (req, res, next) => {
@@ -20,4 +20,4 @@ const joiValidate = (schema, source = "body") => {
     };
 };
 
-module.exports = joiValidate;
+export default joiValidate;

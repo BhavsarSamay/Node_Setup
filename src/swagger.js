@@ -1,6 +1,5 @@
-const swaggerJsdoc = require("swagger-jsdoc");
-require("dotenv").config({ quiet: true });
-
+import swaggerJsdoc from "swagger-jsdoc";
+import "dotenv/config"; // automatically loads .env
 
 const options = {
     definition: {
@@ -51,6 +50,5 @@ const options = {
 // Generate Swagger specification
 const swaggerSpec = swaggerJsdoc(options);
 
-module.exports = {
-    swaggerSpec,
-};
+export { swaggerSpec };
+

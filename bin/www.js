@@ -1,10 +1,14 @@
-require("dotenv").config({ quiet: true });
-const clc = require("cli-color");
-const http = require("http");
-const cluster = require("cluster");
-const os = require("os");
-const app = require("../src/index2");
-const { connectDatabase } = require("../src/config/db");
+
+import dotenv from "dotenv";
+import clc from "cli-color";
+import http from "http";
+import cluster from "cluster";
+import os from "os";
+import app from "../src/index2.js";
+import { connectDatabase } from "../src/config/db.js";
+
+dotenv.config({ quiet: true });
+
 
 const totalCPUs = os.cpus().length;
 const numCPUs = totalCPUs > 1 ? totalCPUs - 1 : 1;
@@ -30,18 +34,18 @@ if (cluster.isPrimary) {
   // Worker processes run the server
 
   app.set("port", port);
-  const server = http.createServer(app);  
+  const server = http.createServer(app);
 
   server.listen(port, (err) => {
     if (err) {
       console.error(err);
       process.exit(1);
     }
-    console.log(clc.yellow.bold(`Worker ${clc.green(process.pid)} running on ${clc.green.underline(
+    console.log(clc.blueBright.bold(`Worker ${clc.green(process.pid)} running on ${clc.green.underline(
       port
     )} in ${clc.green.underline(process.env.RUN_MODE)} mode`)
     );
-  }); 
+  });
 
   // connect DB
   try {
